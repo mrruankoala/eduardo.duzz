@@ -20,73 +20,17 @@ Este projeto é um site estático que apresenta informações sobre a carreira d
 
 ## 📦 Dependências
 
-```json
+```
+
+json
 {
   "dependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "tailwindcss": "^4.1.18"
   }
 }
-```
-
-## 🚀 Como Usar
-
-### 1. Clonar o repositório
-```bash
-git clone https://github.com/mrruankoala/duzz.git
-cd duzz
-```
-
-### 2. Instalar dependências
-```bash
-npm install
-```
-
-### 3. Compilar Tailwind CSS
-```bash
-npx tailwindcss -i ./v1/src/styles/input.css -o ./v1/src/styles/output.css --watch
-```
-
-### 4. Abrir o site
-Abra `v1/src/index.html` no navegador ou use um servidor local:
-```bash
-python -m http.server 8000
-# ou
-npx http-server
-```
-
-## 📁 Estrutura do Projeto
 
 ```
-duzz/
-├── v1/
-│   ├── src/
-│   │   ├── index.html          # Página principal
-│   │   ├── about.html          # (em desenvolvimento)
-│   │   ├── albums.html         # (em desenvolvimento)
-│   │   └── styles/
-│   │       ├── input.css       # Arquivo fonte Tailwind
-│   │       └── output.css      # Arquivo compilado
-│   ├── assets/
-│   │   ├── duzz.png
-│   │   ├── duzz2.png
-│   │   └── fdp.png
-│   ├── package.json
-│   └── package-lock.json
-├── .gitignore
-└── README.md
-```
-
-## 🎨 Personalização
-
-### Modificar Tailwind CSS
-- Edite `v1/src/styles/input.css`
-- Recompile executando o comando de watch mencionado acima
-
-### Adicionar novas páginas
-1. Crie um novo arquivo `.html` em `v1/src/`
-2. Use a mesma estrutura base do `index.html`
-3. Atualize a navegação em todas as páginas
 
 ## 📝 Licença
 
@@ -94,8 +38,4 @@ Este projeto é um tribute não-oficial. Respeite os direitos autorais de Eduard
 
 ## 👤 Autor
 
-Criado por [@mrruankoala](https://github.com/mrruankoala)
-
----
-
-**Nota:** As imagens podem ser otimizadas para melhor performance. Considere converter para WebP ou usar ferramentas de compressão.
+Criado por [@mrruankoala](https://github.com/mrruankoala
