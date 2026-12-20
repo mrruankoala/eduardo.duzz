@@ -5,4 +5,15 @@
 @theme {
   --font-roboto: "Roboto", sans-serif; 
   --font-joti-one: "Joti One", cursive;
+
+  --aspect-retro: 4 / 3;
+
+  --color-gg1: #ececec;
+  --color-gg2: #b0b3b8;
+  --color-gg3: #4a4f57;
+  --color-gg4: #7b1e2b;
+  --color-gg5: #141619;
+  
+  
 };
+ 
