@@ -1,80 +1,163 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="./styles/output.css" />
   </head>
-  <body class="font-mono w-full h-full bg-black text-white">
-    <header class="flex items-center justify-between p-6 bg-black text-white">
-      <h1 class="text-6xl font-bold text-red-600 tracking-wide">DUZZ</h1>
+
+  <body
+    class="relative isolate m-0 flex min-h-screen flex-col overflow-x-hidden bg-[#120d0a] font-mono text-2xl text-gg1"
+  >
+    <div class="bg-stage" aria-hidden="true">
+      <div class="bg-stage__photo"></div>
+      <div class="bg-stage__scrim"></div>
+      <div class="bg-stage__grain"></div>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-center p-6 text-gg">
       <nav>
-        <a href="index.html">Home</a> | <a href="about.html">About</a> |
-        <a href="albuns.html">Contact</a>
+        <a href="#">Home</a> | <a href="#">Albums</a> |
+        <a href="#">Singles</a> | <a href="#">EPs</a> |
+        <a href="#">Contact</a>
       </nav>
     </header>
 
-    <main class="flex flex-row justify-around mx-auto p-6">
-      <section class="w-2/5 flex flex-col justify-center gap-5">
-        <div>
-          <h1
-            class="bg-neutral-900 rounded-t-2xl p-3 sha text-3xl text-center uppercase"
-          >
-            Eduardo Duzz
-          </h1>
-          <p
-            class="bg-neutral-800 rounded-b-2xl p-6 text-xl/tight text-justify"
-          >
-            Eduardo da Silva, nascido em Campinas (SP), é um dos artistas mais
-            versáteis e produtivos da cena do Rap/Trap brasileiro. Sua
-            trajetória é marcada por uma transição rara: ele começou como
-            criador de conteúdo no YouTube e conseguiu migrar com total
-            credibilidade para a música, tornando-se uma referência técnica e
-            lírica.
-          </p>
-        </div>
-        <div>
-          <h1 class="bg-neutral-900 rounded-t-2xl p-3 text-xl text-center">
-            Pontos-Chave da Carreira:
-          </h1>
-          <ul
-            class="bg-neutral-800 rounded-b-2xl list-inside list-disc p-5 space-y-5 text-xl/tight text-justify"
-          >
-            <li>
-              A Origem: Ganhou notoriedade inicialmente com rimas rápidas e
-              crônicas, usando a internet para construir uma base de fãs sólida
-              antes mesmo de grandes gravadoras baterem à sua porta.
-            </li>
-            <li>
-              O Coletivo UCLÃ: Duzz é um dos pilares da UCLÃ, um dos selos e
-              coletivos de maior impacto no Brasil. Junto com nomes como Sos e
-              Sueth, ele ajudou a definir o padrão de qualidade estética e
-              sonora do trap nacional.
-            </li>
-            <li>
-              Versatilidade Musical: Ele é conhecido por "atacar" qualquer tipo
-              de batida. Vai do Boom Bap lírico (focado na letra e na rima
-              clássica) ao Trap mais moderno e agressivo, sempre com um toque de
-              melancolia e introspecção.
-            </li>
-            <li>
-              O Álbum "Surreal": Este projeto (que usamos como base para o site)
-              é considerado um divisor de águas. Nele, Duzz explora temas como
-              saúde mental, o lado sombrio da fama e reflexões pessoais, tudo
-              envelopado em uma estética visual roxa e dark.
-            </li>
-          </ul>
-        </div>
-      </section>
+    <main
+      class="relative z-10 flex flex-1 flex-col items-center justify-evenly px-4 py-6"
+    >
+      <div class="flex w-full max-w-4xl items-center justify-center rounded-xl">
+        <span class="title-clipped text-center text-3xl font-bold">
+          Já ouviu a braba? Não? Se liga nessa aqui, lek
+        </span>
+      </div>
 
-      <picture class="w-2/5">
-        <img
-          src="./assets/duzz.webp"
-          alt="eduardo duzz"
-          class="w-full h-full object-cover rounded-lg shadow-lg"
-        />
-      </picture>
+      <iframe
+        class="aspect-video w-full max-w-4xl rounded-xl"
+        src="https://www.youtube.com/embed/ouDPf9AufIo"
+        title='DUZZ - "ISSO É COISA DO EDUARDO" (PROD. RETROBOY) (Official Music Video)'
+        frameborder="0"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+          web-share;
+        "
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      >
+      </iframe>
     </main>
+
+    <footer class="relative z-10 flex justify-center py-4 text-sm text-gg1">
+      <p>no copyrights</p>
+    </footer>
+
+    <script>
+      (() => {
+        const stage = document.querySelector(".bg-stage");
+        if (!stage) return;
+
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+
+        const ORBIT_CONFIG = {
+          maxScrollOffset: 72,
+          maxShift: 10,
+          smooth: 0.4,
+          speed: 0.018,
+          centerX: 0.5,
+          centerY: 0.42,
+          radiusX: 0.32,
+          radiusY: 0.22,
+          freqRatio: 1.4,
+        };
+
+        let rafId = null;
+        let orbitPhase = 0;
+        const orbitCurrent = {
+          x: ORBIT_CONFIG.centerX,
+          y: ORBIT_CONFIG.centerY,
+        };
+
+        const updateStage = () => {
+          rafId = null;
+
+          if (prefersReducedMotion.matches || document.hidden) {
+            stage.style.setProperty("--bg-parallax", "0px");
+            stage.style.setProperty("--orbit-tx", "0px");
+            stage.style.setProperty("--orbit-ty", "0px");
+            stage.style.setProperty("--orbit-strength", "0");
+            return;
+          }
+
+          orbitPhase += ORBIT_CONFIG.speed;
+          const targetX =
+            ORBIT_CONFIG.centerX + Math.cos(orbitPhase) * ORBIT_CONFIG.radiusX;
+          const targetY =
+            ORBIT_CONFIG.centerY +
+            Math.sin(orbitPhase * ORBIT_CONFIG.freqRatio) *
+              ORBIT_CONFIG.radiusY;
+
+          orbitCurrent.x += (targetX - orbitCurrent.x) * ORBIT_CONFIG.smooth;
+          orbitCurrent.y += (targetY - orbitCurrent.y) * ORBIT_CONFIG.smooth;
+
+          const scrollOffset = Math.max(
+            -ORBIT_CONFIG.maxScrollOffset,
+            Math.min(0, window.scrollY * -0.14),
+          );
+
+          const tx = (0.5 - orbitCurrent.x) * ORBIT_CONFIG.maxShift * 2;
+          const ty = (0.5 - orbitCurrent.y) * ORBIT_CONFIG.maxShift * 1.4;
+
+          stage.style.setProperty(
+            "--bg-parallax",
+            `${scrollOffset.toFixed(1)}px`,
+          );
+          stage.style.setProperty(
+            "--orbit-x",
+            `${(orbitCurrent.x * 100).toFixed(2)}%`,
+          );
+          stage.style.setProperty(
+            "--orbit-y",
+            `${(orbitCurrent.y * 100).toFixed(2)}%`,
+          );
+          stage.style.setProperty("--orbit-tx", `${tx.toFixed(1)}px`);
+          stage.style.setProperty("--orbit-ty", `${ty.toFixed(1)}px`);
+          stage.style.setProperty("--orbit-strength", "1");
+
+          rafId = window.requestAnimationFrame(updateStage);
+        };
+
+        const scheduleFrame = () => {
+          if (!rafId && !document.hidden) {
+            rafId = window.requestAnimationFrame(updateStage);
+          }
+        };
+
+        window.addEventListener("scroll", scheduleFrame, { passive: true });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          } else {
+            scheduleFrame();
+          }
+        });
+
+        prefersReducedMotion.addEventListener("change", () => {
+          orbitCurrent.x = ORBIT_CONFIG.centerX;
+          orbitCurrent.y = ORBIT_CONFIG.centerY;
+          scheduleFrame();
+        });
+
+        updateStage();
+      })();
+    </script>
   </body>
 </html>

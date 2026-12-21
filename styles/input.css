@@ -3,6 +3,152 @@
 @import "tailwindcss";
 
 @theme {
-  --font-roboto: "Roboto", sans-serif; 
+  --font-roboto: "Roboto", sans-serif;
   --font-joti-one: "Joti One", cursive;
-};
+
+  --aspect-retro: 4 / 3;
+
+  --color-gg1: #ececec;
+  --color-gg2: #b0b3b8;
+  --color-gg3: #4a4f57;
+  --color-gg4: #7b1e2b;
+  --color-gg5: #141619;
+
+
+}
+
+/* Palco isolado do fundo com órbita automática + parallax + grão analógico */
+.bg-stage {
+  --bg-photo: url("./assets/bg.webp");
+  --grain-opacity: 0.58;
+  --grain-size: 150px;
+  --grain-blend: soft-light;
+  --grain-rate: 0.55s;
+  --grain-steps: 2;
+  --bg-parallax: 0px;
+  --orbit-x: 50%;
+  --orbit-y: 35%;
+  --orbit-tx: 0px;
+  --orbit-ty: 0px;
+  --orbit-strength: 1;
+  --spotlight-opacity: 0;
+  --spotlight-size: 16vmax;
+  --grain-fractal: url("data:image/svg+xml;charset=utf-8,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  --grain-heading: url("data:image/svg+xml;charset=utf-8,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1.85 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml;charset=utf-8,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.85 0 0 0 -0.72 2.85 0 0 0 -0.72 2.85 0 0 0 -0.72 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bg-stage__photo {
+  position: absolute;
+  inset: -16%;
+  background: var(--bg-photo) center 26% / cover no-repeat;
+  filter: blur(1.6px) contrast(1.14) saturate(1.12);
+  transform: translate3d(var(--orbit-tx),
+      calc(var(--bg-parallax) + var(--orbit-ty)),
+      0) scale(1.1);
+  will-change: transform;
+}
+
+.bg-stage__scrim {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(4px);
+  background:
+    radial-gradient(circle var(--spotlight-size) at var(--orbit-x) var(--orbit-y),
+      rgba(217,
+        122,
+        67,
+        calc(var(--spotlight-opacity) * var(--orbit-strength))),
+      rgba(168,
+        132,
+        164,
+        calc(var(--spotlight-opacity) * 0.42 * var(--orbit-strength))) 38%,
+      transparent 72%),
+    linear-gradient(180deg,
+      rgba(18, 13, 16, 0.48) 0%,
+      rgba(18, 13, 10, 0.45) 44%,
+      rgba(14, 9, 7, 0.82) 100%),
+    rgba(0, 0, 0, 0.35);
+}
+
+.bg-stage__grain {
+  position: absolute;
+  inset: -128px;
+  background-image: var(--grain-fractal);
+  background-repeat: repeat;
+  background-size: var(--grain-size) var(--grain-size);
+  mix-blend-mode: var(--grain-blend);
+  opacity: var(--grain-opacity);
+  will-change: transform;
+  animation: bg-grain-jitter var(--grain-rate) steps(var(--grain-steps), end) infinite;
+}
+
+@keyframes bg-grain-jitter {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: translate3d(-48px, 32px, 0);
+  }
+
+  40% {
+    transform: translate3d(56px, -40px, 0);
+  }
+
+  60% {
+    transform: translate3d(-32px, -52px, 0);
+  }
+
+  80% {
+    transform: translate3d(40px, 44px, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.title-clipped {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-blend-mode: multiply, overlay, normal;
+  background-image:
+    var(--grain-dark, none), var(--grain-heading, none),
+    linear-gradient(#fff, #fff);
+  background-size:
+    11px 11px,
+    19px 19px,
+    100% 100%;
+  text-shadow:
+    0 0 1.4px rgba(255, 255, 255, 0.97),
+    0 0 9px rgba(255, 255, 255, 0.18),
+    0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-stage {
+    --orbit-tx: 0px;
+    --orbit-ty: 0px;
+    --orbit-strength: 0;
+  }
+
+  .bg-stage__photo {
+    transform: scale(1.04);
+    will-change: auto;
+  }
+
+  .bg-stage__grain {
+    animation: none;
+    inset: 0;
+    will-change: auto;
+  }
+}
