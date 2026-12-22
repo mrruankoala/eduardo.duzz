@@ -7,21 +7,18 @@ if ! command -v cwebp >/dev/null 2>&1; then
     exit 127
 fi
 
-if [[ ! -d ./assets ]]; then
+if [[ ! -d ./styles/assets ]]; then
     echo "Erro: diretório ./assets não encontrado." >&2
     exit 1
 fi
 
 echo "🖼️ Iniciando otimização de imagens..."
 
-backup_dir=./assets/backup
-mkdir -p "$backup_dir" || exit 1
-
 shopt -s nullglob dotglob
 failed=0
 converted=0
 
-for file in ./assets/*; do
+for file in ./styles/assets/*; do
     [[ -f "$file" ]] || continue
 
     filename=${file##*/}
@@ -34,8 +31,7 @@ for file in ./assets/*; do
     else
         stem=${filename%.*}
     fi
-    backup_file="$backup_dir/$filename"
-    output_file="./assets/${stem}.webp"
+    output_file="./styles/assets/${stem}.webp"
 
     if [[ -e "$backup_file" ]]; then
         echo "Erro: já existe um backup para '$filename'; arquivo mantido no lugar." >&2
