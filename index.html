@@ -16,30 +16,25 @@
   >
     <div class="bg-stage" aria-hidden="true">
       <div class="bg-stage__photo"></div>
-
       <div class="bg-stage__scrim"></div>
 
+      <div class="dvd-stage" aria-hidden="true">
+        <div
+          class="dvd-bounce"
+          data-dvd-src="./styles/assets/ucla.webp"
+          style="--dvd-mask: url(&quot;./styles/assets/ucla.webp&quot;)"
+        ></div>
+      </div>
       <div class="bg-stage__grain"></div>
     </div>
 
-    <div class="dvd-stage" aria-hidden="true">
-      <div
-        class="dvd-bounce"
-        data-dvd-src="./styles/assets/ucla.webp"
-        style="
-          --dvd-mask: url(&quot;./styles/assets/ucla.webp&quot;);
-          backdrop-filter: invert(1);
-        "
-      ></div>
-    </div>
-
-    <header class="relative z-10 flex items-center justify-center p-6 text-lg">
+    <header class="relative z-10 flex items-center justify-center py-6 text-lg">
       <nav
         aria-label="Navegação principal"
         class="flex flex-wrap items-center gap-3 text-gg1"
       >
         <a
-          href="#"
+          href="index.html"
           class="transition hover:text-red-500 focus-visible:outline-2 focus-visible:outline-gg4"
           >Home</a
         >
@@ -47,7 +42,7 @@
         <span aria-hidden="true" class="text-gg2/50">|</span>
 
         <a
-          href="#"
+          href="albums.html"
           class="transition hover:text-red-500 focus-visible:outline-2 focus-visible:outline-gg4"
           >Albums</a
         >
@@ -55,7 +50,7 @@
         <span aria-hidden="true" class="text-gg2/50">|</span>
 
         <a
-          href="#"
+          href="singles.html"
           class="transition hover:text-red-500 focus-visible:outline-2 focus-visible:outline-gg4"
           >Singles</a
         >
@@ -63,7 +58,7 @@
         <span aria-hidden="true" class="text-gg2/50">|</span>
 
         <a
-          href="#"
+          href="eps.html"
           class="transition hover:text-red-500 focus-visible:outline-2 focus-visible:outline-gg4"
           >EPs</a
         >
@@ -71,7 +66,7 @@
         <span aria-hidden="true" class="text-gg2/50">|</span>
 
         <a
-          href="#"
+          href="contact.html"
           class="transition hover:text-red-500 focus-visible:outline-2 focus-visible:outline-gg4"
           >Contact</a
         >
@@ -79,16 +74,14 @@
     </header>
 
     <main
-      class="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-4 py-6"
+      class="relative z-10 flex flex-1 flex-col items-center justify-evenly px-4 py-6"
     >
-      <h1
-        class="title-glow max-w-4xl py-4 text-center text-3xl leading-tight sm:text-4xl"
-      >
+      <h1 class="glow max-w-4xl text-center text-3xl leading-tight sm:text-4xl">
         Já ouviu a braba? Não? Se liga nessa aqui, lek
       </h1>
 
       <iframe
-        class="aspect-video w-full max-w-3xl rounded-xl shadow-2xl"
+        class="aspect-video w-full max-w-3xl border-4 border-gg1 rounded-xl glow"
         src="https://www.youtube.com/embed/ouDPf9AufIo"
         title='DUZZ - "ISSO É COISA DO EDUARDO" (PROD. RETROBOY) (Official Music Video)'
         loading="lazy"
@@ -156,14 +149,29 @@
           y: ORBIT_CONFIG.centerY,
         };
 
+        const SPEED_RANGE = { min: 1.15, max: 2.35 };
+
+        const randSignedSpeed = () => {
+          const mag =
+            SPEED_RANGE.min +
+            Math.random() * (SPEED_RANGE.max - SPEED_RANGE.min);
+          const sign = Math.random() < 0.5 ? -1 : 1;
+          return mag * sign;
+        };
+
+        const clampSpeed = (v, sign) => {
+          const mag = Math.min(
+            SPEED_RANGE.max,
+            Math.max(SPEED_RANGE.min, Math.abs(v)),
+          );
+          return sign * mag;
+        };
+
         const dvdState = {
-          x: 24,
-
-          y: 96,
-
-          vx: 1.6,
-
-          vy: 1.25,
+          x: (window.innerWidth - (dvdStage?.offsetWidth || 112)) / 2,
+          y: (window.innerHeight - (dvdStage?.offsetHeight || 112)) / 2,
+          vx: randSignedSpeed(),
+          vy: randSignedSpeed(),
         };
 
         const randomColor = () => {
@@ -348,29 +356,33 @@
 
           if (dvdState.x <= 0) {
             dvdState.x = 0;
-
-            dvdState.vx = Math.abs(dvdState.vx);
-
+            dvdState.vx = clampSpeed(
+              dvdState.vx * (0.85 + Math.random() * 0.35),
+              1,
+            );
             hit = true;
           } else if (maxX > 0 && dvdState.x >= maxX) {
             dvdState.x = maxX;
-
-            dvdState.vx = -Math.abs(dvdState.vx);
-
+            dvdState.vx = clampSpeed(
+              dvdState.vx * (0.85 + Math.random() * 0.35),
+              -1,
+            );
             hit = true;
           }
 
           if (dvdState.y <= 0) {
             dvdState.y = 0;
-
-            dvdState.vy = Math.abs(dvdState.vy);
-
+            dvdState.vy = clampSpeed(
+              dvdState.vy * (0.85 + Math.random() * 0.35),
+              1,
+            );
             hit = true;
           } else if (maxY > 0 && dvdState.y >= maxY) {
             dvdState.y = maxY;
-
-            dvdState.vy = -Math.abs(dvdState.vy);
-
+            dvdState.vy = clampSpeed(
+              dvdState.vy * (0.85 + Math.random() * 0.35),
+              -1,
+            );
             hit = true;
           }
 
