@@ -11,7 +11,7 @@ let ultimoFoco = null;
 
 async function dbUP() {
   try {
-    const resposta = await fetch("/data/spotify.json", { cache: "no-store" });
+    const resposta = await fetch("./data/spotify.json", { cache: "no-store" });
 
     if (!resposta.ok) {
       throw new Error(`Erro HTTP: ${resposta.status}`);
